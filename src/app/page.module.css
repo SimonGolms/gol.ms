@@ -20,33 +20,11 @@
 }
 
 .content {
-  margin-inline: 1.25rem;
+  margin-inline: var(--space-content);
 }
 
 .title {
-  padding-block: 1.25rem;
-  font-size: 3rem;
+  padding-block: var(--space-content);
+  font-size: var(--font-size-title);
   line-height: 1;
-}
-
-@media (min-width: 768px) {
-  .content {
-    margin-inline: 1.5rem;
-  }
-
-  .title {
-    padding-block: 1.5rem;
-    font-size: 3.75rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .content {
-    margin-inline: 2rem;
-  }
-
-  .title {
-    padding-block: 2rem;
-    font-size: 6rem;
-  }
 }

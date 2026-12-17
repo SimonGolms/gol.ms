@@ -32,9 +32,9 @@ export function TypewriterText({ children, duration, isActive = false, pauseMs }
 
   return (
     <>
-      <div className={`${styles.text} ${status}`} style={{ animationDuration: `${duration}ms` }}>
+      <span className={`${styles.text} ${status}`} style={{ animationDuration: `${duration}ms` }}>
         {children}
-      </div>
+      </span>
       {isActive && <Cursor />}
     </>
   );

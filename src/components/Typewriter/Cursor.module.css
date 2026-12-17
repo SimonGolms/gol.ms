@@ -1,21 +1,10 @@
 .cursor {
   display: inline-block;
-  height: 1.75rem;
+  height: 1lh;
   margin-left: 0.125rem;
   border-left: 1px solid currentColor;
+  vertical-align: top;
   animation: blink 1s infinite step-start;
-}
-
-@media (min-width: 768px) {
-  .cursor {
-    height: 2rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .cursor {
-    height: 3rem;
-  }
 }
 
 @keyframes blink {

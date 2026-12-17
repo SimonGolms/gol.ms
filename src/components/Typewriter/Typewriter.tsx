@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 
 import { TypewriterText } from './TypewriterText';
 
+import styles from './Typewriter.module.css';
+
 type TypewriterProps = {
   texts: string[];
   /** Time each text is typed out per character, in milliseconds. */
@@ -23,15 +25,19 @@ export function Typewriter({ texts, charMs = 150, pauseMs = 2000 }: TypewriterPr
     return () => clearTimeout(timeout);
   }, [texts, index, charMs, pauseMs]);
 
-  return texts.map((text, textIndex) => (
-    <TypewriterText
-      // Texts may repeat, so the position is the only stable identity
-      key={textIndex}
-      duration={text.length * charMs}
-      isActive={textIndex === index}
-      pauseMs={pauseMs}
-    >
-      {text}
-    </TypewriterText>
-  ));
+  return (
+    <p className={styles.typewriter}>
+      {texts.map((text, textIndex) => (
+        <TypewriterText
+          // Texts may repeat, so the position is the only stable identity
+          key={textIndex}
+          duration={text.length * charMs}
+          isActive={textIndex === index}
+          pauseMs={pauseMs}
+        >
+          {text}
+        </TypewriterText>
+      ))}
+    </p>
+  );
 }

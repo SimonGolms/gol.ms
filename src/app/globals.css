@@ -8,6 +8,12 @@
 }
 
 :root {
+  /* Fluid sizes scale linearly between 320px and 1024px viewport width */
+  --font-size-title: clamp(3rem, 1.6364rem + 6.8182vw, 6rem);
+  --font-size-lead: clamp(1.5rem, 0.8182rem + 3.4091vw, 3rem);
+  --line-height-lead: clamp(2rem, 1.5455rem + 2.2727vw, 3rem);
+  --space-content: clamp(1.25rem, 0.9091rem + 1.7045vw, 2rem);
+
   --color-background: #d4d4d4;
   --color-text: #000;
   --color-icon-muted: #111827;
