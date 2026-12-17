@@ -1,5 +1,3 @@
-import { IoLogoGithub, IoLogoLinkedin } from 'react-icons/io5';
-
 import { SocialLink } from '../components/SocialLink/SocialLink';
 import { ThemeToggle } from '../components/ThemeToggle/ThemeToggle';
 import { Typewriter } from '../components/Typewriter/Typewriter';
@@ -44,24 +42,13 @@ export default function Page() {
           <ThemeToggle />
         </header>
         <main className={styles.content}>
-          <h1 className={styles.title}>Hi, I am Simon</h1>
-          <Typewriter
-            texts={[
-              'App & Website Developer',
-              'Tekkie',
-              'Fan of filter coffee',
-              'Photographer',
-              'Traveller',
-              'Scooter driver',
-              'Sportsman',
-              'Beer Lover',
-              '... and happy',
-            ]}
-          />
+          <h1 className={styles.title}>{config.heading}</h1>
+          <Typewriter texts={config.typewriterTexts} />
         </main>
         <footer className={styles.bar}>
-          <SocialLink icon={IoLogoLinkedin} label="Link LinkedIn" url="https://www.linkedin.com/in/simongolms/" />
-          <SocialLink icon={IoLogoGithub} label="Link Github" url="https://github.com/SimonGolms" />
+          {config.socialLinks.map((link) => (
+            <SocialLink key={link.url} {...link} />
+          ))}
         </footer>
       </div>
     </>
