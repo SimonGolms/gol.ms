@@ -8,7 +8,7 @@ export const LinkLogoLinkedIn = () => {
       aria-label="Link LinkedIn"
       className={styles.icon}
       href="https://www.linkedin.com/in/simongolms/"
-      rel="noopener noreferrer"
+      rel="me noopener noreferrer"
       target="_blank"
     >
       <IoLogoLinkedin />
