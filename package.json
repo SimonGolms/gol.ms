@@ -17,6 +17,7 @@
     "type": "git",
     "url": "https://github.com/simongolms/gol.ms"
   },
+  "type": "module",
   "scripts": {
     "build": "next build",
     "dev": "next dev --port 8080",

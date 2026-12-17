@@ -1,4 +1,6 @@
-module.exports = {
+import type { Options } from 'semantic-release';
+
+export default {
   branches: ['main'],
   plugins: [
     [
@@ -46,4 +48,4 @@ module.exports = {
     '@semantic-release/github',
     '@semantic-release/git',
   ],
-};
+} satisfies Options;
