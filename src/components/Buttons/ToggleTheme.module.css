@@ -1,0 +1,12 @@
+.button {
+  color: var(--color-icon-muted);
+}
+
+.sun,
+:global([data-theme='dark']) .moon {
+  display: none;
+}
+
+:global([data-theme='dark']) .sun {
+  display: block;
+}

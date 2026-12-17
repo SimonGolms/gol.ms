@@ -1,0 +1,62 @@
+.text {
+  display: inline-block;
+  overflow: hidden;
+  max-width: fit-content;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 2rem;
+  white-space: nowrap;
+  animation-direction: normal;
+  animation-iteration-count: 1;
+  animation-timing-function: ease-in-out;
+}
+
+.write {
+  width: 100%;
+  animation-name: width-grow;
+}
+
+.delete {
+  width: 0%;
+  animation-name: width-shrink;
+}
+
+.hidden {
+  visibility: hidden;
+  width: 0;
+  height: 0;
+}
+
+@media (min-width: 768px) {
+  .text {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+@keyframes width-grow {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes width-shrink {
+  from {
+    width: 100%;
+  }
+
+  to {
+    width: 0%;
+  }
+}

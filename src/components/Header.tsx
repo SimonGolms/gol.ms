@@ -1,8 +1,10 @@
 import { ToggleTheme } from './Buttons/ToggleTheme';
 
-export const Header: React.FC = () => {
+import styles from './Bar.module.css';
+
+export const Header = () => {
   return (
-    <header className="flex justify-end w-screen p-8 ">
+    <header className={styles.bar}>
       <ToggleTheme />
     </header>
   );

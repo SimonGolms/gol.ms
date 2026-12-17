@@ -1,36 +1,39 @@
-import { useEffect, useMemo, useState } from 'react';
+'use client';
+
+import { useEffect, useState } from 'react';
+
 import { TypeWriterText } from './TypeWriterText';
 
-export const TypeWriter: React.FC<TypeWriterProps> = ({ data, rotateSpeed = 2000, typeSpeed = 150 }) => {
-  const dataItems = useMemo(() => {
-    return data.map((text) => ({ duration: text.length * typeSpeed, text }));
-  }, [data, typeSpeed]);
-
+export const TypeWriter = ({ data, rotateSpeed = 2000, typeSpeed = 150 }: TProps) => {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const nextIndex = index >= dataItems.length - 1 ? 0 : index + 1;
-    const timeout = dataItems[index].duration * 2 + rotateSpeed;
+    const duration = data[index].length * typeSpeed;
+    // Time to switch to next text: write + delete + pause
+    const timeout = setTimeout(
+      () => {
+        setIndex((current) => (current + 1) % data.length);
+      },
+      duration * 2 + rotateSpeed,
+    );
 
-    // Time to switch to next text
-    setTimeout(() => {
-      setIndex(nextIndex);
-    }, timeout);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index]);
+    return () => clearTimeout(timeout);
+  }, [data, index, rotateSpeed, typeSpeed]);
 
-  return (
-    <>
-      {dataItems.map((item, itemIndex) => (
-        <TypeWriterText key={item.text} active={itemIndex === index} duration={item.duration} rotateSpeed={rotateSpeed}>
-          {item.text}
-        </TypeWriterText>
-      ))}
-    </>
-  );
+  return data.map((text, dataIndex) => (
+    <TypeWriterText
+      // Texts may repeat, so the position is the only stable identity
+      key={dataIndex}
+      duration={text.length * typeSpeed}
+      isActive={dataIndex === index}
+      rotateSpeed={rotateSpeed}
+    >
+      {text}
+    </TypeWriterText>
+  ));
 };
 
-type TypeWriterProps = {
+type TProps = {
   data: string[];
   rotateSpeed?: number; // How long typewriting animation show a full element
   typeSpeed?: number; // Speed of typewriting animation.

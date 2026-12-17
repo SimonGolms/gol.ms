@@ -1,9 +1,11 @@
 import { IoLogoGithub } from 'react-icons/io5';
 
-export const LinkLogoGithub: React.FC = () => {
+import styles from '../Bar.module.css';
+
+export const LinkLogoGithub = () => {
   return (
-    <a href="https://github.com/SimonGolms" rel="noopener noreferrer" target="_blank">
-      <IoLogoGithub aria-label="Link Github" className="text-4xl text-black dark:text-white" />
+    <a aria-label="Link Github" className={styles.icon} href="https://github.com/SimonGolms" rel="noopener noreferrer" target="_blank">
+      <IoLogoGithub />
     </a>
   );
 };

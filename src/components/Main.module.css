@@ -1,0 +1,44 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 100dvh;
+  background-image: var(--hero-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.content {
+  margin-inline: 1.25rem;
+}
+
+.title {
+  padding-block: 1.25rem;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .content {
+    margin-inline: 1.5rem;
+  }
+
+  .title {
+    padding-block: 1.5rem;
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content {
+    margin-inline: 2rem;
+  }
+
+  .title {
+    padding-block: 2rem;
+    font-size: 6rem;
+  }
+}

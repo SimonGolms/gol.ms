@@ -1,33 +1,24 @@
-import React, { useEffect, useState } from 'react';
-import { IoSunnySharp, IoMoonSharp } from 'react-icons/io5';
+'use client';
 
-export const ToggleTheme: React.FC = () => {
-  const [theme, setTheme] = useState('light');
+import { useTheme } from 'next-themes';
+import { IoMoonSharp, IoSunnySharp } from 'react-icons/io5';
 
-  useEffect(() => {
-    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
-      setTheme('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      setTheme('light');
-    }
-  }, []);
+import barStyles from '../Bar.module.css';
+import styles from './ToggleTheme.module.css';
 
-  const handleOnClick = () => {
-    if (theme === 'light') {
-      document.documentElement.classList.add('dark');
-      localStorage.theme = 'dark';
-      return setTheme('dark');
-    }
-    document.documentElement.classList.remove('dark');
-    localStorage.theme = 'light';
-    return setTheme('light');
-  };
+export const ToggleTheme = () => {
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <button aria-label="Toggle Theme" className="text-4xl text-gray-900 dark:text-white" type="button" onClick={handleOnClick}>
-      {theme === 'dark' ? <IoSunnySharp /> : <IoMoonSharp />}
+    <button
+      aria-label="Toggle Theme"
+      className={`${barStyles.icon} ${styles.button}`}
+      type="button"
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+    >
+      {/* Both icons are rendered and toggled via CSS so the server-rendered markup never mismatches the stored theme */}
+      <IoSunnySharp className={styles.sun} />
+      <IoMoonSharp className={styles.moon} />
     </button>
   );
 };

@@ -1,42 +1,39 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
+
 import { Cursor } from './Cursor';
 
-export const TypeWriterText: React.FC<TypeWriterTextProps> = ({ active = false, children, duration, rotateSpeed }) => {
-  const [isWriting, setIsWriting] = useState(true);
-  useEffect(() => {
-    if (active) {
-      setTimeout(() => setIsWriting(false), duration + rotateSpeed - 100);
-    } else {
-      setIsWriting(true);
-    }
-  }, [active, duration, rotateSpeed]);
+import styles from './TypeWriterText.module.css';
 
-  const statusClassNames = useMemo(() => {
-    if (!active) {
-      return 'invisible h-0 w-0';
+export const TypeWriterText = ({ children, duration, isActive = false, rotateSpeed }: TProps) => {
+  const [isWriting, setIsWriting] = useState(true);
+
+  useEffect(() => {
+    if (!isActive) {
+      return undefined;
     }
-    if (isWriting) {
-      return 'write';
-    }
-    return 'delete';
-  }, [active, isWriting]);
+    const timeout = setTimeout(() => setIsWriting(false), duration + rotateSpeed - 100);
+
+    return () => {
+      clearTimeout(timeout);
+      setIsWriting(true);
+    };
+  }, [isActive, duration, rotateSpeed]);
+
+  const status = !isActive ? styles.hidden : isWriting ? styles.write : styles.delete;
 
   return (
     <>
-      <div
-        className={`inline-block text-2xl font-light text-black align-vertical lg:text-5xl md:text-3xl dark:text-white typewriter ${statusClassNames}`}
-        style={{ animationDuration: `${duration}ms` }}
-      >
+      <div className={`${styles.text} ${status}`} style={{ animationDuration: `${duration}ms` }}>
         {children}
       </div>
-      {active && <Cursor className="text-black align-vertical h-7 lg:h-12 md:h-8 dark:text-white" />}
+      {isActive && <Cursor />}
     </>
   );
 };
 
-type TypeWriterTextProps = {
-  active?: boolean;
+type TProps = {
   children: React.ReactNode;
   duration: number;
+  isActive?: boolean;
   rotateSpeed: number; // How long typewriting animation show a full element
 };
