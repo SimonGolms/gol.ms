@@ -3,16 +3,15 @@
 import { useTheme } from 'next-themes';
 import { IoMoonSharp, IoSunnySharp } from 'react-icons/io5';
 
-import barStyles from '../Bar.module.css';
-import styles from './ToggleTheme.module.css';
+import styles from './ThemeToggle.module.css';
 
-export const ToggleTheme = () => {
+export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <button
       aria-label="Toggle Theme"
-      className={`${barStyles.icon} ${styles.button}`}
+      className={styles.button}
       type="button"
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
@@ -21,4 +20,4 @@ export const ToggleTheme = () => {
       <IoMoonSharp className={styles.moon} />
     </button>
   );
-};
+}

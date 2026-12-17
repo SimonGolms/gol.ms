@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { config } from '../utils/config';
+import { config } from '../config';
 
 export default function robots(): MetadataRoute.Robots {
   return {

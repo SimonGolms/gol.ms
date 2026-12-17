@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { ThemeProvider } from 'next-themes';
 
-import { config } from '../utils/config';
+import { config } from '../config';
 
 import './globals.css';
 

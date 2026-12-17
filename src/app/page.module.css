@@ -11,6 +11,14 @@
   background-size: cover;
 }
 
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2.5rem;
+  width: 100%;
+  padding: 2rem;
+}
+
 .content {
   margin-inline: 1.25rem;
 }
