@@ -7,7 +7,7 @@ module.exports = {
         parserOpts: {
           noteKeywords: ['BREAKING CHANGE', 'BREAKING CHANGES', 'BREAKING'],
         },
-        preset: 'angular',
+        preset: 'conventionalcommits',
         releaseRules: [
           { release: 'patch', type: 'chore' },
           { release: 'patch', type: 'refactor' },
