@@ -14,6 +14,13 @@ type TypewriterProps = {
   pauseMs?: number;
 };
 
+/** Joins the texts into one readable sentence, e.g. "A, B and happy" for ["A", "B", "... and happy"]. */
+function toSentence(texts: string[]) {
+  return texts
+    .map((text) => text.replace(/^\.{3}\s*/, ''))
+    .reduce((sentence, text) => (sentence ? `${sentence}${text.startsWith('and ') ? ' ' : ', '}${text}` : text), '');
+}
+
 export function Typewriter({ texts, charMs = 150, pauseMs = 2000 }: TypewriterProps) {
   const [index, setIndex] = useState(0);
 
@@ -26,18 +33,21 @@ export function Typewriter({ texts, charMs = 150, pauseMs = 2000 }: TypewriterPr
   }, [texts, index, charMs, pauseMs]);
 
   return (
-    <p className={styles.typewriter}>
-      {texts.map((text, textIndex) => (
-        <TypewriterText
-          // Texts may repeat, so the position is the only stable identity
-          key={textIndex}
-          duration={text.length * charMs}
-          isActive={textIndex === index}
-          pauseMs={pauseMs}
-        >
-          {text}
-        </TypewriterText>
-      ))}
-    </p>
+    <>
+      <p className="sr-only">{toSentence(texts)}</p>
+      <p aria-hidden="true" className={styles.typewriter}>
+        {texts.map((text, textIndex) => (
+          <TypewriterText
+            // Texts may repeat, so the position is the only stable identity
+            key={textIndex}
+            duration={text.length * charMs}
+            isActive={textIndex === index}
+            pauseMs={pauseMs}
+          >
+            {text}
+          </TypewriterText>
+        ))}
+      </p>
+    </>
   );
 }

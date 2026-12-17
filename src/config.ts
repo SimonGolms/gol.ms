@@ -1,6 +1,6 @@
 const socialLinks = [
-  { icon: 'linkedin', label: 'Link LinkedIn', url: 'https://www.linkedin.com/in/simongolms/' },
-  { icon: 'github', label: 'Link Github', url: 'https://github.com/SimonGolms' },
+  { icon: 'linkedin', label: 'LinkedIn profile', url: 'https://www.linkedin.com/in/simongolms/' },
+  { icon: 'github', label: 'GitHub profile', url: 'https://github.com/SimonGolms' },
 ] as const;
 
 export const config = {

@@ -4,11 +4,11 @@
   color: var(--color-icon-muted);
 }
 
-.sun,
-:global([data-theme='dark']) .moon {
+.toLight,
+:global([data-theme='dark']) .toDark {
   display: none;
 }
 
-:global([data-theme='dark']) .sun {
+:global([data-theme='dark']) .toLight {
   display: block;
 }

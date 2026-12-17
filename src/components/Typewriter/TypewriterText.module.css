@@ -43,3 +43,13 @@
     width: 0%;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .text {
+    animation: none;
+  }
+
+  .delete {
+    width: 100%;
+  }
+}

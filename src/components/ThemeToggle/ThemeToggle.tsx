@@ -9,15 +9,16 @@ export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <button
-      aria-label="Toggle Theme"
-      className={styles.button}
-      type="button"
-      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-    >
-      {/* Both icons are rendered and toggled via CSS so the server-rendered markup never mismatches the stored theme */}
-      <IoSunnySharp className={styles.sun} />
-      <IoMoonSharp className={styles.moon} />
+    <button className={styles.button} type="button" onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
+      {/* Both variants are rendered and toggled via CSS so the server-rendered markup never mismatches the stored theme */}
+      <span className={styles.toLight}>
+        <IoSunnySharp aria-hidden="true" />
+        <span className="sr-only">Switch to light theme</span>
+      </span>
+      <span className={styles.toDark}>
+        <IoMoonSharp aria-hidden="true" />
+        <span className="sr-only">Switch to dark theme</span>
+      </span>
     </button>
   );
 }

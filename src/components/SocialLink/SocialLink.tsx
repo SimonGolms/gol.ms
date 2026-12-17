@@ -18,7 +18,7 @@ export function SocialLink({ icon, label, url }: SocialLinkProps) {
 
   return (
     <a aria-label={label} className={styles.link} href={url} rel="me noopener noreferrer" target="_blank">
-      <Icon />
+      <Icon aria-hidden="true" />
     </a>
   );
 }
