@@ -1,0 +1,54 @@
+#:schema https://www.schemastore.org/prek.json
+# See https://prek.j178.dev/configuration/
+
+default_install_hook_types = ["pre-commit", "commit-msg"]
+
+[[repos]]
+repo = "builtin"
+
+[[repos.hooks]]
+id = "trailing-whitespace"
+
+[[repos.hooks]]
+id = "end-of-file-fixer"
+exclude = '\.alt\.txt$'
+
+[[repos.hooks]]
+id = "check-json"
+exclude = '^(\.vscode/.*|tsconfig\.json)$'
+
+[[repos.hooks]]
+id = "check-toml"
+
+[[repos.hooks]]
+id = "check-yaml"
+
+[[repos.hooks]]
+id = "check-merge-conflict"
+
+[[repos.hooks]]
+id = "check-added-large-files"
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "oxfmt"
+name = "oxfmt"
+entry = "node_modules/.bin/oxfmt --no-error-on-unmatched-pattern"
+language = "system"
+types_or = ["javascript", "jsx", "ts", "tsx", "json", "yaml", "markdown", "css"]
+
+[[repos.hooks]]
+id = "oxlint"
+name = "oxlint"
+entry = "node_modules/.bin/oxlint --fix --report-unused-disable-directives"
+language = "system"
+types_or = ["javascript", "jsx", "ts", "tsx"]
+
+[[repos.hooks]]
+id = "commitlint"
+name = "commitlint"
+entry = "node_modules/.bin/commitlint --edit"
+language = "system"
+stages = ["commit-msg"]
