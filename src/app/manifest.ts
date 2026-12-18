@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
+import { themeColors } from '../components/Theme/palette';
 import { config } from '../config';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    background_color: config.themeColors.dark,
+    background_color: themeColors.dark,
     description: config.description,
     display: 'standalone',
     icons: [
@@ -15,6 +16,6 @@ export default function manifest(): MetadataRoute.Manifest {
     name: config.siteName,
     short_name: config.name,
     start_url: '/',
-    theme_color: config.themeColors.dark,
+    theme_color: themeColors.dark,
   };
 }

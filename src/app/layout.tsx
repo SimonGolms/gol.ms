@@ -1,6 +1,6 @@
-import type { Metadata, Viewport } from 'next';
-import { ThemeProvider } from 'next-themes';
-import { ThemeColor } from '../components/ThemeColor/ThemeColor';
+import type { Metadata } from 'next';
+import { themeViewport } from '../components/Theme/palette';
+import { ThemeRoot } from '../components/Theme/ThemeRoot';
 import { config } from '../config';
 import './globals.css';
 
@@ -43,23 +43,14 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { color: config.themeColors.light, media: '(prefers-color-scheme: light)' },
-    { color: config.themeColors.dark, media: '(prefers-color-scheme: dark)' },
-  ],
-};
+export const viewport = themeViewport;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // next-themes sets data-theme on <html> before hydration
     <html suppressHydrationWarning lang={config.locale}>
       <body>
-        <ThemeProvider attribute="data-theme" disableTransitionOnChange>
-          <ThemeColor />
-          {children}
-        </ThemeProvider>
+        <ThemeRoot>{children}</ThemeRoot>
       </body>
     </html>
   );

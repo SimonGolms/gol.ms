@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ThemeToggle } from '../components/ThemeToggle/ThemeToggle';
+import { ThemeToggle } from '../components/Theme/ThemeToggle';
 import { config } from '../config';
 import styles from './page.module.css';
 
