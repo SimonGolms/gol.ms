@@ -35,7 +35,7 @@ npm install    # also installs the git hooks via prek
 npm run dev    # http://localhost:8080
 ```
 
-Site content (name, description, social links, typewriter texts, theme colors) lives in [`src/config.ts`](./src/config.ts).
+Site content (name, description, social links, typewriter texts) lives in [`src/config.ts`](./src/config.ts).
 
 ## Scripts
 
@@ -56,8 +56,9 @@ Site content (name, description, social links, typewriter texts, theme colors) l
 public/          Static assets (images, icons, favicon)
 src/
   app/           App Router pages, layout, metadata routes (manifest, robots, sitemap)
-  components/    UI components (SocialLink, ThemeColor, ThemeToggle, Typewriter)
+  components/    UI modules (PageShell, SocialLink, Theme, Typewriter)
   config.ts      Site content and settings
+  site/          URLs, JSON-LD, metadata and manifest derived from the config
 ```
 
 ## Contributing
