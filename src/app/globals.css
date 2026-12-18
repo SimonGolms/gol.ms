@@ -18,7 +18,10 @@
   --color-background: #d4d4d4;
   --color-text: #000;
   --color-icon-muted: #111827;
-  --hero-image: url('/assets/images/background-light.jpg');
+  --hero-image: image-set(
+    url('/assets/images/background-light.avif') type('image/avif'),
+    url('/assets/images/background-light.jpg') type('image/jpeg')
+  );
 
   color-scheme: light;
 }
@@ -27,7 +30,10 @@
   --color-background: #141414;
   --color-text: #fff;
   --color-icon-muted: #fff;
-  --hero-image: url('/assets/images/background-dark.jpg');
+  --hero-image: image-set(
+    url('/assets/images/background-dark.avif') type('image/avif'),
+    url('/assets/images/background-dark.jpg') type('image/jpeg')
+  );
 
   color-scheme: dark;
 }
