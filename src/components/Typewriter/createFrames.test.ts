@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-
 import { createFrames, type FrameOptions } from './createFrames.ts';
 
 const options: FrameOptions = { charMs: 100, deleteMs: 40, emptyMs: 500, pauseMs: 2000, typoChance: 0 };

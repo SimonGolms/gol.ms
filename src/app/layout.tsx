@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { ThemeProvider } from 'next-themes';
-
 import { ThemeColor } from '../components/ThemeColor/ThemeColor';
 import { config } from '../config';
-
 import './globals.css';
 
 const ogImage = {

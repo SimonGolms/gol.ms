@@ -1,5 +1,4 @@
 import { IoLogoGithub, IoLogoLinkedin } from 'react-icons/io5';
-
 import styles from './SocialLink.module.css';
 
 const icons = {

@@ -2,7 +2,6 @@ import { SocialLink } from '../components/SocialLink/SocialLink';
 import { ThemeToggle } from '../components/ThemeToggle/ThemeToggle';
 import { Typewriter } from '../components/Typewriter/Typewriter';
 import { config } from '../config';
-
 import styles from './page.module.css';
 
 const jsonLd = {

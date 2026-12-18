@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-
 import { ThemeToggle } from '../components/ThemeToggle/ThemeToggle';
 import { config } from '../config';
-
 import styles from './page.module.css';
 
 export const metadata: Metadata = {

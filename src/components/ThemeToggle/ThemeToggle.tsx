@@ -2,7 +2,6 @@
 
 import { useTheme } from 'next-themes';
 import { IoMoonSharp, IoSunnySharp } from 'react-icons/io5';
-
 import styles from './ThemeToggle.module.css';
 
 export function ThemeToggle() {

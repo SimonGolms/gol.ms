@@ -2,7 +2,6 @@
 
 import { useTheme } from 'next-themes';
 import { useEffect } from 'react';
-
 import { config } from '../../config';
 
 /** Points the browser UI colour at the selected theme instead of the system colour scheme. */

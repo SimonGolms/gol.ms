@@ -1,11 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-
 import { createFrames, type Frame } from './createFrames';
 import { Cursor } from './Cursor';
 import { toSentence } from './toSentence';
-
 import styles from './Typewriter.module.css';
 
 type TypewriterProps = {
