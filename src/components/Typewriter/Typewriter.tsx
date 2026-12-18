@@ -16,11 +16,21 @@ type TypewriterProps = {
   emptyMs?: number;
   /** Time a fully typed text stays visible before it is deleted, in milliseconds. */
   pauseMs?: number;
+  /** Time the cursor blinks on the empty line before typing starts, in milliseconds. */
+  startMs?: number;
   /** Probability per letter of mistyping a neighbouring key and correcting it. */
   typoChance?: number;
 };
 
-export function Typewriter({ texts, charMs = 120, deleteMs = 45, emptyMs = 500, pauseMs = 2000, typoChance = 0.04 }: TypewriterProps) {
+export function Typewriter({
+  texts,
+  charMs = 120,
+  deleteMs = 45,
+  emptyMs = 500,
+  pauseMs = 2000,
+  startMs = 1500,
+  typoChance = 0.04,
+}: TypewriterProps) {
   const [frame, setFrame] = useState<Pick<Frame, 'isTyping' | 'value'>>({ isTyping: false, value: '' });
 
   useEffect(() => {
@@ -43,10 +53,10 @@ export function Typewriter({ texts, charMs = 120, deleteMs = 45, emptyMs = 500, 
       setFrame(next);
       timeout = setTimeout(showNextFrame, next.delay);
     };
-    showNextFrame();
+    timeout = setTimeout(showNextFrame, isReducedMotion ? 0 : startMs);
 
     return () => clearTimeout(timeout);
-  }, [texts, charMs, deleteMs, emptyMs, pauseMs, typoChance]);
+  }, [texts, charMs, deleteMs, emptyMs, pauseMs, startMs, typoChance]);
 
   return (
     <>
