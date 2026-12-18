@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { createFrames, type Frame } from './createFrames';
+import { createPlayback, type Frame } from './createPlayback';
 import { Cursor } from './Cursor';
 import { toSentence } from './toSentence';
 import styles from './Typewriter.module.css';
@@ -34,26 +34,16 @@ export function Typewriter({
   const [frame, setFrame] = useState<Pick<Frame, 'isTyping' | 'value'>>({ isTyping: false, value: '' });
 
   useEffect(() => {
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let frames: Frame[] = [];
-    let frameIndex = 0;
-    let textIndex = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const playback = createPlayback(texts, { charMs, deleteMs, emptyMs, pauseMs, typoChance }, { reducedMotion });
     let timeout: ReturnType<typeof setTimeout>;
 
     const showNextFrame = () => {
-      if (frameIndex >= frames.length) {
-        const text = texts[textIndex];
-        frames = isReducedMotion
-          ? [{ delay: pauseMs * 2, isTyping: false, value: text }]
-          : createFrames(text, { charMs, deleteMs, emptyMs, pauseMs, typoChance });
-        frameIndex = 0;
-        textIndex = (textIndex + 1) % texts.length;
-      }
-      const next = frames[frameIndex++];
+      const next = playback.next();
       setFrame(next);
       timeout = setTimeout(showNextFrame, next.delay);
     };
-    timeout = setTimeout(showNextFrame, isReducedMotion ? 0 : startMs);
+    timeout = setTimeout(showNextFrame, reducedMotion ? 0 : startMs);
 
     return () => clearTimeout(timeout);
   }, [texts, charMs, deleteMs, emptyMs, pauseMs, startMs, typoChance]);
