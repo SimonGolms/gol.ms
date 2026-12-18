@@ -12,6 +12,7 @@ export const config = {
   jobTitle: 'App & Website Developer',
   locale: 'en',
   name: 'Simon Golms',
+  ogImage: { height: 630, url: '/assets/images/opengraph-image.jpg', width: 1200 },
   sameAs: socialLinks.map(({ url }) => url),
   siteName: 'Simon Golms | App & Website Developer',
   socialLinks,

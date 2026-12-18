@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { config } from '../config';
+import { absoluteUrl } from '../site/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${config.canonical}/` }];
+  return [{ url: absoluteUrl() }];
 }
