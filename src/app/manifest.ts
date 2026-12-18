@@ -4,7 +4,7 @@ import { config } from '../config';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    background_color: '#141414',
+    background_color: config.themeColors.dark,
     description: config.description,
     display: 'standalone',
     icons: [
@@ -16,6 +16,6 @@ export default function manifest(): MetadataRoute.Manifest {
     name: config.siteName,
     short_name: config.name,
     start_url: '/',
-    theme_color: '#141414',
+    theme_color: config.themeColors.dark,
   };
 }

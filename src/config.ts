@@ -15,6 +15,8 @@ export const config = {
   sameAs: socialLinks.map(({ url }) => url),
   siteName: 'Simon Golms | App & Website Developer',
   socialLinks,
+  /** Page background per theme, also used for the browser UI. Keep in sync with globals.css. */
+  themeColors: { dark: '#141414', light: '#d4d4d4' },
   title: 'Simon Golms | App & Website Developer',
   typewriterTexts: [
     'App & Website Developer',
@@ -24,7 +26,7 @@ export const config = {
     'Traveller',
     'Scooter driver',
     'Sportsman',
-    'Beer Lover',
+    'Beer lover',
     '... and happy',
   ],
 };

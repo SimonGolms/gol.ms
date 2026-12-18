@@ -14,6 +14,7 @@
   --line-height-lead: clamp(2rem, 1.5455rem + 2.2727vw, 3rem);
   --space-content: clamp(1.25rem, 0.9091rem + 1.7045vw, 2rem);
 
+  /* Background colours mirror config.themeColors */
   --color-background: #d4d4d4;
   --color-text: #000;
   --color-icon-muted: #111827;
