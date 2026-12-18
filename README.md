@@ -18,6 +18,7 @@ npm run dev    # http://localhost:8080
 | `npm run lint`      | Lint with oxlint                    |
 | `npm run format`    | Format with oxfmt                   |
 | `npm run typecheck` | Generate route types and run `tsc`  |
+| `npm test`          | Run unit tests with `node --test`   |
 | `npx prek run -a`   | Run all git hooks against all files |
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org) and are released with semantic-release.

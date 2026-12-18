@@ -26,5 +26,7 @@ jobs:
         run: npx prek run --all-files --show-diff-on-failure
       - name: Type check
         run: npm run typecheck
+      - name: Test
+        run: npm test
       - name: Build
         run: npm run build

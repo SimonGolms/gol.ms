@@ -29,6 +29,7 @@
     "release:ci": "semantic-release",
     "repair": "npx rimraf .next node_modules package-lock.json && npm install",
     "start": "next start",
+    "test": "node --test",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

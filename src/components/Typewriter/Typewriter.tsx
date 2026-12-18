@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 
 import { createFrames, type Frame } from './createFrames';
 import { Cursor } from './Cursor';
+import { toSentence } from './toSentence';
 
 import styles from './Typewriter.module.css';
 
@@ -20,13 +21,6 @@ type TypewriterProps = {
   /** Probability per letter of mistyping a neighbouring key and correcting it. */
   typoChance?: number;
 };
-
-/** Joins the texts into one readable sentence, e.g. "A, B and happy" for ["A", "B", "... and happy"]. */
-function toSentence(texts: string[]) {
-  return texts
-    .map((text) => text.replace(/^\.{3}\s*/, ''))
-    .reduce((sentence, text) => (sentence ? `${sentence}${text.startsWith('and ') ? ' ' : ', '}${text}` : text), '');
-}
 
 export function Typewriter({ texts, charMs = 120, deleteMs = 45, emptyMs = 500, pauseMs = 2000, typoChance = 0.04 }: TypewriterProps) {
   const [frame, setFrame] = useState<Pick<Frame, 'isTyping' | 'value'>>({ isTyping: false, value: '' });

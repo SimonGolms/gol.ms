@@ -2,5 +2,7 @@
   font-size: var(--font-size-lead);
   font-weight: 300;
   line-height: var(--line-height-lead);
+  /* Reserves the line before the first frame, also when the cursor is hidden */
+  min-height: 1lh;
   white-space: pre;
 }

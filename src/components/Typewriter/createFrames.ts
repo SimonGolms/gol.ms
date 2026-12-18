@@ -46,6 +46,10 @@ function keystrokeMs(char: string, charMs: number) {
 
 /** Creates the frames to type, show, delete and clear one text like a human would. */
 export function createFrames(text: string, { charMs, deleteMs, emptyMs, pauseMs, typoChance }: FrameOptions): Frame[] {
+  if (!text) {
+    return [{ delay: emptyMs, isTyping: false, value: '' }];
+  }
+
   const frames: Frame[] = [];
 
   for (let i = 0; i < text.length; i++) {
