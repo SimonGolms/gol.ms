@@ -1,0 +1,84 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:root {
+  /* Fluid sizes scale linearly between 320px and 1024px viewport width */
+  --font-size-title: clamp(3rem, 1.6364rem + 6.8182vw, 6rem);
+  --font-size-lead: clamp(1.5rem, 0.8182rem + 3.4091vw, 3rem);
+  --line-height-lead: clamp(2rem, 1.5455rem + 2.2727vw, 3rem);
+  --space-content: clamp(1.25rem, 0.9091rem + 1.7045vw, 2rem);
+
+  /* --color-background is set per theme by ThemeRoot */
+  --color-text: #000;
+  --color-icon-muted: #111827;
+  --hero-image: image-set(
+    url('/assets/images/background-light.avif') type('image/avif'),
+    url('/assets/images/background-light.jpg') type('image/jpeg')
+  );
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-text: #fff;
+  --color-icon-muted: #fff;
+  --hero-image: image-set(
+    url('/assets/images/background-dark.avif') type('image/avif'),
+    url('/assets/images/background-dark.jpg') type('image/jpeg')
+  );
+
+  color-scheme: dark;
+}
+
+html {
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}

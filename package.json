@@ -1,9 +1,12 @@
 {
   "name": "gol.ms-website",
   "version": "1.1.12",
-  "description": "The personal website from Simon Golms",
   "private": true,
+  "description": "The personal website from Simon Golms",
   "homepage": "https://gol.ms",
+  "bugs": {
+    "url": "https://github.com/simongolms/gol.ms/issues"
+  },
   "license": "MIT",
   "author": {
     "name": "Simon Golms",
@@ -14,56 +17,44 @@
     "type": "git",
     "url": "https://github.com/simongolms/gol.ms"
   },
-  "bugs": {
-    "url": "https://github.com/simongolms/gol.ms/issues"
-  },
+  "type": "module",
   "scripts": {
-    "build-stats": "ANALYZE=true npm run build",
     "build": "next build",
-    "dev": "next --port 8080",
-    "export": "next export -o dist",
-    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
-    "lint:fix": "eslint --fix . --ext .js,.jsx,.ts,.tsx",
-    "prepare": "husky install",
+    "dev": "next dev --port 8080",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "prepare": "if git rev-parse --git-dir > /dev/null 2>&1; then prek install; fi",
     "release:ci": "semantic-release",
-    "repair": "npx rimraf .git/hooks .next dist node_modules package-lock.json && npm install --force",
-    "start": "next start"
+    "repair": "npx rimraf .next node_modules package-lock.json && npm install",
+    "start": "next start",
+    "test": "node --test",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "next": "13.0.0",
-    "next-seo": "5.11.1",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-icons": "4.6.0"
+    "next": "16.5.3",
+    "next-themes": "0.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "5.7.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "17.1.2",
-    "@commitlint/config-conventional": "17.1.0",
-    "@next/bundle-analyzer": "13.0.0",
-    "@semantic-release/changelog": "6.0.1",
-    "@semantic-release/git": "10.0.1",
-    "@types/node": "18.11.7",
-    "@types/react": "18.0.24",
-    "@typescript-eslint/eslint-plugin": "5.41.0",
-    "@typescript-eslint/parser": "5.41.0",
-    "autoprefixer": "10.4.13",
-    "eslint": "8.26.0",
-    "eslint-config-next": "13.0.0",
-    "eslint-config-prettier": "8.5.0",
-    "eslint-import-resolver-typescript": "3.5.2",
-    "eslint-plugin-import": "2.26.0",
-    "eslint-plugin-jsx-a11y": "6.6.1",
-    "eslint-plugin-no-type-assertion": "1.3.0",
-    "eslint-plugin-prettier": "4.2.1",
-    "eslint-plugin-sonarjs": "0.16.0",
-    "eslint-plugin-sort-keys-fix": "1.1.2",
-    "eslint-plugin-typescript-sort-keys": "2.1.0",
-    "husky": "8.0.1",
-    "lint-staged": "13.0.3",
-    "postcss": "8.4.18",
-    "prettier": "2.7.1",
-    "semantic-release": "19.0.5",
-    "tailwindcss": "3.2.1",
-    "typescript": "4.8.4"
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@j178/prek": "0.6.1",
+    "@semantic-release/changelog": "8.0.0",
+    "@semantic-release/git": "12.0.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "conventional-changelog-conventionalcommits": "10.4.1",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "semantic-release": "26.0.2",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=26"
   }
 }

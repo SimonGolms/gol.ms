@@ -1,0 +1,10 @@
+.lead {
+  font-size: var(--font-size-lead);
+  font-weight: 300;
+  line-height: var(--line-height-lead);
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

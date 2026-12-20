@@ -1,0 +1,14 @@
+.button {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  color: var(--color-icon-muted);
+}
+
+.toLight,
+:global([data-theme='dark']) .toDark {
+  display: none;
+}
+
+:global([data-theme='dark']) .toLight {
+  display: block;
+}

@@ -1,0 +1,23 @@
+.cursor {
+  display: inline-block;
+  height: 1lh;
+  margin-left: 0.125rem;
+  border-left: 1px solid currentColor;
+  vertical-align: top;
+}
+
+.blinking {
+  animation: blink 1s infinite step-start;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}
