@@ -1,3 +1,63 @@
+## [2.0.0](https://github.com/simongolms/gol.ms/compare/v1.1.12...v2.0.0) (2026-12-20)
+
+### ⚠ BREAKING CHANGES
+
+* requires node 26 and next 16; the static `export`
+  script and the `dist` output are removed in favour of vercel builds.
+
+### Build System
+
+* add next.js generated agent rules ([5e56829](https://github.com/simongolms/gol.ms/commit/5e56829f95dcd849447d3900f50d8f1aa4175b5d))
+* replace eslint, prettier and husky with oxlint, oxfmt and prek ([93e3d61](https://github.com/simongolms/gol.ms/commit/93e3d611f8b0fc077bfb7c4617c91dc45fb5c828))
+* update Node.js version in .nvmrc to 26.15.1 ([acdf9d1](https://github.com/simongolms/gol.ms/commit/acdf9d15b5dcb914a8fe6f24d66f4f1b8191926c))
+* **prek:** use prek.toml instead of .pre-commit-config.yaml ([713c91c](https://github.com/simongolms/gol.ms/commit/713c91cdc5e06a52c46395c1b7a4b733ccde3689))
+* use typescript for config files ([6665578](https://github.com/simongolms/gol.ms/commit/6665578904025621b48c4cfee59a6a7bf3bc0313))
+
+### Continuous Integration
+
+* add check workflow and update release and codeql workflows ([1664301](https://github.com/simongolms/gol.ms/commit/16643019d3946d6dcc14dd8045cd43447240b523))
+* run release only after checks pass and add dependabot ([b486263](https://github.com/simongolms/gol.ms/commit/b4862631cb0cbf598f0986b86c986782482c0c4a))
+
+### Documentation
+
+* add domain glossary ([9d58605](https://github.com/simongolms/gol.ms/commit/9d5860540e29bb227f3955eeb93762d7279ed273))
+* describe the stack and development workflow ([38960d2](https://github.com/simongolms/gol.ms/commit/38960d28e055fd82dc76401d52dffef33ce84564))
+* enhance README with project details, features, tech stack, and contributing guidelines ([4488fdd](https://github.com/simongolms/gol.ms/commit/4488fdd0f6a4bdd0be995a2c6c65abd4656b322d))
+
+### Features
+
+* add custom 404 page ([09cece8](https://github.com/simongolms/gol.ms/commit/09cece83e0b55f1df2eba809868831474dbe4bcf))
+* add security headers ([9f98f3b](https://github.com/simongolms/gol.ms/commit/9f98f3b5ea686a949a926c0b41f6dc5500ce1da5))
+* add startMs prop to Typewriter component for customizable cursor blink timing ([fa88006](https://github.com/simongolms/gol.ms/commit/fa8800679cf9151e6dae3abd74dfc8992be1d8fb))
+* **seo:** add structured data, crawl files and web manifest ([d33f041](https://github.com/simongolms/gol.ms/commit/d33f041b7d66ea7168d4a46e6ab17c2322a3b924))
+* **typewriter:** enhance typing effect with cursor and frame creation logic ([7b98563](https://github.com/simongolms/gol.ms/commit/7b98563335e2562e987b533ca15ea5cf3961bec4))
+* migrate to next 16 app router and react 19 ([b5ac283](https://github.com/simongolms/gol.ms/commit/b5ac2837e5f6f783fc79083512fed30b65f011a6))
+
+### Bug Fixes
+
+* **typewriter:** handle empty text and reserve line height before first frame ([9758b72](https://github.com/simongolms/gol.ms/commit/9758b72793de8a64f3bc24bbc6ca39ba9bc81dca))
+* **a11y:** improve labels, screen reader output and reduced motion ([6eab068](https://github.com/simongolms/gol.ms/commit/6eab0687ad86546438d0652044025d775fd53467))
+* **tsconfig:** leave unused variable checks to oxlint ([ede11c9](https://github.com/simongolms/gol.ms/commit/ede11c9f5ad8bb5cd3e08fbea2cd407a7fadfa53))
+* **theme:** sync browser theme-color with the selected theme ([316a77c](https://github.com/simongolms/gol.ms/commit/316a77c25ad574b0db0ebc3d667070b6d355b39c))
+
+### Performance Improvements
+
+* serve AVIF background images with JPEG fallback ([f84e599](https://github.com/simongolms/gol.ms/commit/f84e5994cb4d6e8cae496d00b3df72ce1d54ec9b))
+
+### Code Refactoring
+
+* **site:** derive URLs, JSON-LD, metadata and manifest in one module ([d692901](https://github.com/simongolms/gol.ms/commit/d69290162146c47a9e8ea31a1e001ccb2e33d888))
+* **config:** make config the single source of site content ([e178651](https://github.com/simongolms/gol.ms/commit/e1786511a9637c81203f96e6d6830de493a08b8b))
+* **typewriter:** move frame sequencing into a playback module ([08662a0](https://github.com/simongolms/gol.ms/commit/08662a083739e9be0b3308bfe6e946858e7f4aac))
+* **theme:** own the palette, provider and toggle in one module ([a71e8f8](https://github.com/simongolms/gol.ms/commit/a71e8f82f76b050bb29e6b7738473361bba5a6ed))
+* remove unnecessary whitespace in multiple files ([034ebc1](https://github.com/simongolms/gol.ms/commit/034ebc1a4728831acb1ff2a63ca4fc5d0f695393))
+* restructure components into one folder per component ([8062fd2](https://github.com/simongolms/gol.ms/commit/8062fd23e5fc7ec34561154231ff9214e51920b7))
+* share the page skeleton between home and 404 ([483f091](https://github.com/simongolms/gol.ms/commit/483f091170a72ce470b934a605d17c0befd8ff70))
+
+### Styles
+
+* replace breakpoints with fluid clamp() sizes ([aef5c15](https://github.com/simongolms/gol.ms/commit/aef5c15c3a8033308b0c42d7d0b8007b7a3b8da3))
+
 ## [1.1.12](https://github.com/simongolms/gol.ms/compare/v1.1.11...v1.1.12) (2022-10-31)
 
 
