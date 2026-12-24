@@ -1,3 +1,9 @@
+## [2.0.1](https://github.com/simongolms/gol.ms/compare/v2.0.0...v2.0.1) (2026-12-24)
+
+### Build System
+
+* **deps-dev:** bump the npm group with 3 updates ([5f2d77e](https://github.com/simongolms/gol.ms/commit/5f2d77ee79bdd9ba84f69db29216e82471b26bff))
+
 ## [2.0.0](https://github.com/simongolms/gol.ms/compare/v1.1.12...v2.0.0) (2026-12-20)
 
 ### ⚠ BREAKING CHANGES
